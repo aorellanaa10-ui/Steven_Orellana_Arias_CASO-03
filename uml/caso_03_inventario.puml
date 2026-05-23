@@ -1,0 +1,28 @@
+@startuml caso_03_inventario
+
+class Producto {
+  - __codigo : str
+  - __nombre : str
+  - __precio : float
+  - __stock : int
+  + codigo : str
+  + nombre : str
+  + precio : float
+  + stock : int
+  + hay_stock(cantidad: int) : bool
+  + modificar_stock(cantidad: int) : None
+  + __str__() : str
+}
+
+class Inventario {
+  - __productos : dict[str, Producto]
+  + agregar_producto(producto: Producto) : None
+  + actualizar_stock(codigo: str, cantidad: int) : None
+  + consultar_stock(codigo: str) : int
+  - __buscar_producto(codigo: str) : Producto
+  + listar() : None
+}
+
+Inventario "1" *-- "0..*" Producto : contiene
+
+@enduml
